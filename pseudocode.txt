@@ -1,0 +1,57 @@
+PROGRAM TITLE: Two-Thread Counter Application
+
+PURPOSE:
+    Demonstrate thread sequencing by running one counter thread that counts up to 20,
+    then running a second counter thread that counts down to 0.
+
+INPUT:
+    No user input required.
+
+PROCESS:
+    1. Define CountUpTask.
+       a. Loop from 0 to 20.
+       b. Print each value with thread name "CountUpThread".
+
+    2. Define CountDownTask.
+       a. Loop from 20 down to 0.
+       b. Print each value with thread name "CountDownThread".
+
+    3. In main:
+       a. Create thread1 using CountUpTask.
+       b. Create thread2 using CountDownTask.
+       c. Start thread1.
+       d. Wait for thread1 to complete (join).
+       e. Start thread2.
+       f. Wait for thread2 to complete (join).
+
+OUTPUT:
+    Thread 1 prints values 0 through 20.
+    After thread 1 completes, thread 2 prints values 20 through 0.
+
+PSEUDOCODE:
+BEGIN PROGRAM
+
+    DEFINE CountUpTask
+        FOR i FROM 0 TO 20
+            PRINT "CountUpThread -> " + i
+        END FOR
+    END DEFINE
+
+    DEFINE CountDownTask
+        FOR i FROM 20 DOWN TO 0
+            PRINT "CountDownThread -> " + i
+        END FOR
+    END DEFINE
+
+    MAIN
+        CREATE thread1 USING CountUpTask
+        CREATE thread2 USING CountDownTask
+
+        START thread1
+        WAIT FOR thread1 TO FINISH
+
+        START thread2
+        WAIT FOR thread2 TO FINISH
+    END MAIN
+
+END PROGRAM
